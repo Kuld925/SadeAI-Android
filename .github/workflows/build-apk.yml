@@ -23,6 +23,11 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Align Java and Kotlin JVM targets
+        working-directory: SadeAI-Android
+        run: |
+          sed -i 's/VERSION_1_8/VERSION_17/g; s/"1\.8"/"17"/g' app/build.gradle.kts
+
       - name: Extract project
         run: |
           unzip -q SadeAI-Android-project.zip
